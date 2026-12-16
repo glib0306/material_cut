@@ -1,0 +1,7 @@
+keys/*.pem
+!keys/README.txt
+__pycache__/
+out/
+dist/
+build/
+*.spec

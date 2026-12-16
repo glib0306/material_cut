@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same values as desktop/src/renderer/styles.css -->
+    <color name="navy900">#071D42</color>
+    <color name="navy800">#0B2A5B</color>
+    <color name="primary">#1565C0</color>
+    <color name="primaryDark">#0B2A5B</color>
+    <color name="green">#16A34A</color>
+    <color name="ink">#0F1C2E</color>
+    <color name="muted">#64748B</color>
+    <color name="line">#D9E2EE</color>
+    <color name="surface">#FFFFFF</color>
+</resources>

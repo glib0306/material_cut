@@ -1,0 +1,59 @@
+apply plugin: 'com.android.application'
+
+// The database schema is used verbatim from ../shared/schema.sql (copied into generated assets at build time).
+def sharedAssetsDir = "${buildDir}/generated/sharedAssets"
+task copySharedSchema(type: Copy) {
+    from("${rootDir}/../shared/schema.sql")
+    into sharedAssetsDir
+}
+preBuild.dependsOn copySharedSchema
+
+android {
+    compileSdkVersion 28
+    buildToolsVersion "28.0.3"
+    defaultConfig {
+        applicationId "com.smartcut.app"
+        minSdkVersion 21
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0.0"
+    }
+    sourceSets {
+        main.assets.srcDirs += [sharedAssetsDir]
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    lintOptions {
+        abortOnError false
+    }
+    testOptions {
+        unitTests.all {
+            // Shared fixtures live outside the Android project; tests resolve them from this property.
+            systemProperty 'smartcut.shared', file("${rootDir}/../shared").absolutePath
+            testLogging {
+                events "passed", "failed", "skipped"
+                exceptionFormat "full"
+            }
+        }
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.0.2'
+    implementation 'com.google.android.material:material:1.0.0'
+    implementation 'androidx.recyclerview:recyclerview:1.0.0'
+    implementation 'androidx.core:core:1.0.1'
+    implementation 'com.google.zxing:core:3.3.3'
+
+    testImplementation 'junit:junit:4.12'
+    testImplementation 'org.json:json:20180813'
+    testImplementation 'org.xerial:sqlite-jdbc:3.36.0'
+}

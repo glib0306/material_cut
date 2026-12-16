@@ -1,0 +1,152 @@
+{
+  "_comment": "Engine acceptance fixtures shared by the desktop (TypeScript) and Android (Java) solvers. Dimensions in mm. Settings omitted from a case use the defaults in each engine (kerf 3, trim 0, minRemnant 100, rotation allowed, saw).",
+  "cases": [
+    {
+      "id": "AT-01",
+      "title": "1D: 6000 mm bar, 2 x 2000 + 1 x 1000, kerf 3, no trim",
+      "problem": {
+        "kind": "1d",
+        "materials": [{ "id": "alu", "name": "Aluminium profile", "kind": "1d" }],
+        "stock": [{ "id": "bar6000", "materialId": "alu", "kind": "1d", "length": 6000, "quantity": 10 }],
+        "parts": [
+          { "id": "P2000", "name": "Rail 2000", "materialId": "alu", "kind": "1d", "length": 2000, "quantity": 2 },
+          { "id": "P1000", "name": "Rail 1000", "materialId": "alu", "kind": "1d", "length": 1000, "quantity": 1 }
+        ],
+        "settings": { "kerf": 3, "trim": 0, "minRemnant": 100, "timeLimitMs": 1000 }
+      },
+      "expect": {
+        "errors": [],
+        "minAlternatives": 1,
+        "best": { "stockPiecesUsed": 1, "finished": 5000, "processLoss": 9, "reusableRemnant": 991, "scrap": 0, "cutCount": 3, "status": "complete", "provenMinimumStock": true }
+      }
+    },
+    {
+      "id": "AT-02a",
+      "title": "2D: 3000 x 6000 glass, zero allowance, four 1500 x 3000 parts",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "glass6", "name": "Glass 6 mm", "kind": "2d", "thickness": 6 }],
+        "stock": [{ "id": "sheet", "materialId": "glass6", "kind": "2d", "length": 6000, "width": 3000, "quantity": 100 }],
+        "parts": [{ "id": "G1", "name": "Pane", "materialId": "glass6", "kind": "2d", "length": 3000, "width": 1500, "quantity": 4 }],
+        "settings": { "kerf": 0, "scoringAllowance": 0, "cuttingMethod": "glass", "guillotine": true, "trim": 0, "timeLimitMs": 1000 }
+      },
+      "expect": {
+        "errors": [],
+        "minAlternatives": 1,
+        "best": { "stockPiecesUsed": 1, "utilization": 100, "status": "complete" }
+      }
+    },
+    {
+      "id": "AT-02b",
+      "title": "2D: same as AT-02a with 3 mm allowance; the single-sheet layout must become infeasible",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "glass6", "name": "Glass 6 mm", "kind": "2d", "thickness": 6 }],
+        "stock": [{ "id": "sheet", "materialId": "glass6", "kind": "2d", "length": 6000, "width": 3000, "quantity": 100 }],
+        "parts": [{ "id": "G1", "name": "Pane", "materialId": "glass6", "kind": "2d", "length": 3000, "width": 1500, "quantity": 4 }],
+        "settings": { "kerf": 0, "scoringAllowance": 3, "cuttingMethod": "glass", "guillotine": true, "trim": 0, "timeLimitMs": 1000 }
+      },
+      "expect": {
+        "errors": [],
+        "minAlternatives": 1,
+        "best": { "stockPiecesUsed": 2, "status": "complete" },
+        "zeroGapLayoutRejected": true
+      }
+    },
+    {
+      "id": "AT-03a",
+      "title": "Alternatives: several distinct feasible plans exist",
+      "problem": {
+        "kind": "1d",
+        "materials": [{ "id": "alu", "name": "Aluminium profile", "kind": "1d" }],
+        "stock": [
+          { "id": "bar6000", "materialId": "alu", "kind": "1d", "length": 6000, "quantity": 20, "unitPrice": 30, "currency": "USD" },
+          { "id": "bar4000", "materialId": "alu", "kind": "1d", "length": 4000, "quantity": 20, "unitPrice": 22, "currency": "USD" }
+        ],
+        "parts": [
+          { "id": "A", "name": "A", "materialId": "alu", "kind": "1d", "length": 1800, "quantity": 7 },
+          { "id": "B", "name": "B", "materialId": "alu", "kind": "1d", "length": 1250, "quantity": 9 },
+          { "id": "C", "name": "C", "materialId": "alu", "kind": "1d", "length": 730, "quantity": 11 }
+        ],
+        "settings": { "kerf": 3, "timeLimitMs": 1500, "costPerCut": 0.5 }
+      },
+      "expect": { "errors": [], "minAlternatives": 3, "distinct": true }
+    },
+    {
+      "id": "AT-03b",
+      "title": "Alternatives: a unique feasible pattern gives one plan and an explanation",
+      "problem": {
+        "kind": "1d",
+        "materials": [{ "id": "alu", "name": "Aluminium profile", "kind": "1d" }],
+        "stock": [{ "id": "bar1000", "materialId": "alu", "kind": "1d", "length": 1000, "quantity": 1 }],
+        "parts": [{ "id": "A", "name": "A", "materialId": "alu", "kind": "1d", "length": 1000, "quantity": 1 }],
+        "settings": { "kerf": 3, "timeLimitMs": 500 }
+      },
+      "expect": { "errors": [], "minAlternatives": 1, "maxAlternatives": 1, "noteContains": "distinct feasible plan" }
+    },
+    {
+      "id": "AT-04",
+      "title": "Stock shortage is reported and the plan is incomplete",
+      "problem": {
+        "kind": "1d",
+        "materials": [{ "id": "alu", "name": "Aluminium profile", "kind": "1d" }],
+        "stock": [{ "id": "bar6000", "materialId": "alu", "kind": "1d", "length": 6000, "quantity": 1 }],
+        "parts": [{ "id": "A", "name": "A", "materialId": "alu", "kind": "1d", "length": 4000, "quantity": 3 }],
+        "settings": { "kerf": 3, "timeLimitMs": 500 }
+      },
+      "expect": {
+        "errors": [],
+        "warnings": ["stock.shortage"],
+        "minAlternatives": 1,
+        "best": { "status": "incomplete", "stockPiecesUsed": 1 },
+        "shortage": { "partId": "A", "missing": 2 }
+      }
+    },
+    {
+      "id": "AT-05",
+      "title": "Invalid input: negative size, fractional quantity, prohibited rotation",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "ply", "name": "Plywood 18", "kind": "2d", "thickness": 18, "hasGrain": true }],
+        "stock": [{ "id": "s", "materialId": "ply", "kind": "2d", "length": 2440, "width": 1220, "quantity": 5 }],
+        "parts": [
+          { "id": "neg", "name": "Negative", "materialId": "ply", "kind": "2d", "length": -500, "width": 300, "quantity": 1 },
+          { "id": "frac", "name": "Fraction", "materialId": "ply", "kind": "2d", "length": 500, "width": 300, "quantity": 1.5 }
+        ],
+        "settings": { "timeLimitMs": 500 }
+      },
+      "expect": { "errors": ["part.length", "part.qty"], "minAlternatives": 0 }
+    },
+    {
+      "id": "AT-05b",
+      "title": "Invalid input: part fits only rotated but follows the grain",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "ply", "name": "Plywood 18", "kind": "2d", "thickness": 18, "hasGrain": true }],
+        "stock": [{ "id": "s", "materialId": "ply", "kind": "2d", "length": 2440, "width": 1220, "quantity": 5 }],
+        "parts": [
+          { "id": "tall", "name": "Tall door", "materialId": "ply", "kind": "2d", "length": 1200, "width": 2000, "quantity": 1, "followGrain": true }
+        ],
+        "settings": { "timeLimitMs": 500 }
+      },
+      "expect": { "errors": ["part.rotation"], "minAlternatives": 0 }
+    },
+    {
+      "id": "SCREEN-2D",
+      "title": "Screenshot job: 100 sheets 3000 x 6000, windows A-D",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "glass6", "name": "Glass 6 mm", "kind": "2d", "thickness": 6 }],
+        "stock": [{ "id": "sheet", "materialId": "glass6", "kind": "2d", "length": 6000, "width": 3000, "quantity": 100 }],
+        "parts": [
+          { "id": "A", "name": "Window A", "materialId": "glass6", "kind": "2d", "length": 1500, "width": 1200, "quantity": 80 },
+          { "id": "B", "name": "Window B", "materialId": "glass6", "kind": "2d", "length": 1200, "width": 900, "quantity": 100 },
+          { "id": "C", "name": "Window C", "materialId": "glass6", "kind": "2d", "length": 900, "width": 600, "quantity": 150 },
+          { "id": "D", "name": "Window D", "materialId": "glass6", "kind": "2d", "length": 2000, "width": 1500, "quantity": 40 }
+        ],
+        "settings": { "kerf": 3, "timeLimitMs": 4000 }
+      },
+      "expect": { "errors": [], "minAlternatives": 1, "best": { "status": "complete" }, "maxStockPieces": 30 }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Offline app: deliberately NO android.permission.INTERNET. No CAMERA permission either: photos are taken
+     through ACTION_IMAGE_CAPTURE by the system camera app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.smartcut.app">
+
+    <application
+        android:name=".SmartCutApp"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".MainActivity"
+            android:label="@string/app_title"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ProjectsActivity" android:label="Projects" android:parentActivityName=".MainActivity" />
+        <activity android:name=".ViewerActivity" android:label="Cutting viewer" android:parentActivityName=".MainActivity" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.smartcut.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

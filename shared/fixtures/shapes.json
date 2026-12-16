@@ -1,0 +1,105 @@
+{
+  "_comment": "Shape cases shared by the desktop and Android engines. Same format as acceptance.json; extra expectations: maxStockPieces, hasAngle (some placement turned by that angle), hasFlip (some 1D part turned over), finishedApprox [value, tolerance].",
+  "cases": [
+    {
+      "id": "SH-01",
+      "title": "2D saw: right triangles are paired head-to-tail in one blank",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "ply", "name": "Plywood 18", "kind": "2d", "thickness": 18 }],
+        "stock": [{ "id": "s1", "materialId": "ply", "kind": "2d", "length": 2500, "width": 1250, "quantity": 5 }],
+        "parts": [{ "id": "T", "name": "Gusset", "materialId": "ply", "kind": "2d", "length": 1000, "width": 500, "quantity": 4, "shape": { "type": "triangle", "apex": 0 } }],
+        "settings": { "kerf": 3, "trim": 0, "minRemnant": 100, "timeLimitMs": 1500 }
+      },
+      "expect": { "errors": [], "minAlternatives": 1, "maxStockPieces": 1, "hasAngle": 180, "finishedApprox": [1000000, 1], "best": { "status": "complete" } }
+    },
+    {
+      "id": "SH-02",
+      "title": "2D CNC: 16 discs of 300 mm nest on one 1220 x 1220 sheet",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "mdf", "name": "MDF 12", "kind": "2d", "thickness": 12 }],
+        "stock": [{ "id": "s1", "materialId": "mdf", "kind": "2d", "length": 1220, "width": 1220, "quantity": 4 }],
+        "parts": [{ "id": "D", "name": "Disc", "materialId": "mdf", "kind": "2d", "length": 300, "width": 300, "quantity": 16, "shape": { "type": "circle" } }],
+        "settings": { "kerf": 3, "trim": 0, "minRemnant": 100, "cuttingMethod": "cnc", "timeLimitMs": 2000 }
+      },
+      "expect": { "errors": [], "minAlternatives": 1, "maxStockPieces": 1, "finishedApprox": [1130973.36, 1], "best": { "status": "complete", "cutCount": 16 } }
+    },
+    {
+      "id": "SH-03",
+      "title": "2D CNC: mixed shapes (triangles, trapezoids, arch, L-shape, hexagon) on one sheet",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "alu", "name": "Aluminium sheet 3", "kind": "2d", "thickness": 3 }],
+        "stock": [{ "id": "s1", "materialId": "alu", "kind": "2d", "length": 2000, "width": 1000, "quantity": 3 }],
+        "parts": [
+          { "id": "A", "name": "Triangle", "materialId": "alu", "kind": "2d", "length": 600, "width": 400, "quantity": 4, "shape": { "type": "triangle", "apex": 0.5 } },
+          { "id": "B", "name": "Trapezoid", "materialId": "alu", "kind": "2d", "length": 500, "width": 300, "quantity": 2, "shape": { "type": "trapezoid", "top": 300, "offset": 100 } },
+          { "id": "C", "name": "Arch", "materialId": "alu", "kind": "2d", "length": 400, "width": 500, "quantity": 1, "shape": { "type": "arch", "rise": 200 } },
+          { "id": "E", "name": "Bracket", "materialId": "alu", "kind": "2d", "length": 300, "width": 300, "quantity": 2, "shape": { "type": "lshape", "cutLength": 200, "cutWidth": 200 } },
+          { "id": "F", "name": "Hexagon", "materialId": "alu", "kind": "2d", "length": 200, "width": 173.2, "quantity": 2, "shape": { "type": "polygon", "sides": 6 } }
+        ],
+        "settings": { "kerf": 2, "trim": 5, "minRemnant": 100, "cuttingMethod": "cnc", "timeLimitMs": 2500 }
+      },
+      "expect": { "errors": [], "minAlternatives": 2, "maxStockPieces": 1, "best": { "status": "complete" } }
+    },
+    {
+      "id": "SH-04",
+      "title": "2D glass (guillotine): trapezoids and a circle are cut from rectangular blanks",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "g", "name": "Float glass 6", "kind": "2d", "thickness": 6 }],
+        "stock": [{ "id": "s1", "materialId": "g", "kind": "2d", "length": 3210, "width": 2250, "quantity": 2 }],
+        "parts": [
+          { "id": "W", "name": "Trapezoid window", "materialId": "g", "kind": "2d", "length": 1200, "width": 800, "quantity": 4, "shape": { "type": "trapezoid", "top": 600, "offset": 300 } },
+          { "id": "O", "name": "Round pane", "materialId": "g", "kind": "2d", "length": 700, "width": 700, "quantity": 1, "shape": { "type": "circle" } }
+        ],
+        "settings": { "cuttingMethod": "glass", "scoringAllowance": 2, "trim": 10, "minRemnant": 200, "timeLimitMs": 1500 }
+      },
+      "expect": { "errors": [], "minAlternatives": 1, "maxStockPieces": 1, "best": { "status": "complete" } }
+    },
+    {
+      "id": "SH-05",
+      "title": "1D mitres: six 45/45 frame pieces fit one bar only when every other piece is turned over",
+      "problem": {
+        "kind": "1d",
+        "materials": [{ "id": "tube", "name": "Square tube 50", "kind": "1d", "profileHeight": 50 }],
+        "stock": [{ "id": "b6", "materialId": "tube", "kind": "1d", "length": 6000, "quantity": 5 }],
+        "parts": [{ "id": "M", "name": "Frame side", "materialId": "tube", "kind": "1d", "length": 1000, "quantity": 6, "shape": { "type": "miter", "left": 45, "right": 45 } }],
+        "settings": { "kerf": 3, "trim": 0, "minRemnant": 100, "timeLimitMs": 1000 }
+      },
+      "expect": { "errors": [], "minAlternatives": 1, "maxStockPieces": 1, "hasFlip": true, "finishedApprox": [5700, 0.001], "best": { "status": "complete" } }
+    },
+    {
+      "id": "SH-06",
+      "title": "1D mitres with fixed orientation need a second bar",
+      "problem": {
+        "kind": "1d",
+        "materials": [{ "id": "mould", "name": "Picture moulding", "kind": "1d", "profileHeight": 50 }],
+        "stock": [{ "id": "b6", "materialId": "mould", "kind": "1d", "length": 6000, "quantity": 5 }],
+        "parts": [{ "id": "M", "name": "Frame side", "materialId": "mould", "kind": "1d", "length": 1000, "quantity": 6, "rotation": "fixed", "shape": { "type": "miter", "left": 45, "right": 45 } }],
+        "settings": { "kerf": 3, "trim": 0, "minRemnant": 100, "timeLimitMs": 1000 }
+      },
+      "expect": { "errors": [], "minAlternatives": 1, "best": { "status": "complete", "stockPiecesUsed": 2 } }
+    },
+    {
+      "id": "SH-07",
+      "title": "Input errors: mitres without profile height, self-crossing outline, notch larger than the part",
+      "problem": {
+        "kind": "2d",
+        "materials": [{ "id": "m1", "name": "Bar", "kind": "1d" }, { "id": "m2", "name": "Sheet", "kind": "2d" }],
+        "stock": [
+          { "id": "b", "materialId": "m1", "kind": "1d", "length": 6000, "quantity": 1 },
+          { "id": "s", "materialId": "m2", "kind": "2d", "length": 2000, "width": 1000, "quantity": 1 }
+        ],
+        "parts": [
+          { "id": "P1", "name": "Mitred", "materialId": "m1", "kind": "1d", "length": 800, "quantity": 1, "shape": { "type": "miter", "left": 45, "right": 90 } },
+          { "id": "P2", "name": "Bow tie", "materialId": "m2", "kind": "2d", "length": 100, "width": 100, "quantity": 1, "shape": { "type": "custom", "points": [[0, 0], [100, 100], [100, 0], [0, 100]] } },
+          { "id": "P3", "name": "Bad L", "materialId": "m2", "kind": "2d", "length": 100, "width": 100, "quantity": 1, "shape": { "type": "lshape", "cutLength": 150, "cutWidth": 20 } }
+        ],
+        "settings": { "timeLimitMs": 500 }
+      },
+      "expect": { "errors": ["part.profileHeight", "part.shape"], "minAlternatives": 0 }
+    }
+  ]
+}

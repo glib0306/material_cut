@@ -1,0 +1,33 @@
+{
+  "machineId": "BC4F-7D29-91A6-E3F2",
+  "today": "2026-12-16",
+  "cases": [
+    {
+      "name": "valid lifetime",
+      "token": "SC1.eyJ2IjoxLCJsaWQiOiJURVNUVkVDVE9SMDEiLCJtaWQiOiJCQzRGLTdEMjktOTFBNi1FM0YyIiwidHlwZSI6IlByb2Zlc3Npb25hbCIsInRvIjoiVGVzdCBDb21wYW55IiwidW50aWwiOiJsaWZldGltZSIsImlhdCI6IjIwMjYtMTItMTYifQ.MEQCIDxKu506kpGTW61LnWyjjqN4mDhPD9dPHTv-lsPl9Ze3AiA1bQH0LHhN3dLk8NKyJcfibZ0NbbrThrpsJxUqSLHiqQ",
+      "expect": "valid",
+      "type": "Professional"
+    },
+    {
+      "name": "expired",
+      "token": "SC1.eyJ2IjoxLCJsaWQiOiJURVNUVkVDVE9SMDIiLCJtaWQiOiJCQzRGLTdEMjktOTFBNi1FM0YyIiwidHlwZSI6IlN0YW5kYXJkIiwidG8iOiJUZXN0IENvbXBhbnkiLCJ1bnRpbCI6IjIwMjAtMDEtMDEiLCJpYXQiOiIyMDE5LTAxLTAxIn0.MEUCIQC8nXLGW7H6OXuYbk0Am6gw1MWi5fPtOPXa5stZa8SBEQIgavQAQGb4cAezL9r-ovVimyOlWVWdxFgpU1I2nJfuxrI",
+      "expect": "expired"
+    },
+    {
+      "name": "tampered payload",
+      "token": "SC1.eyJ2IjoxLCJsaWQiOiJURVNUVkVDVE9SMDEiLCJtaWQiOiJCQzRGLTdEMjktOTFBNi1FM0YyIiwidHlwZSI6IkVudGVycHJpc2UiLCJ0byI6IlRlc3QgQ29tcGFueSIsInVudGlsIjoibGlmZXRpbWUiLCJpYXQiOiIyMDI2LTEyLTE2In0.MEQCIDxKu506kpGTW61LnWyjjqN4mDhPD9dPHTv-lsPl9Ze3AiA1bQH0LHhN3dLk8NKyJcfibZ0NbbrThrpsJxUqSLHiqQ",
+      "expect": "bad-signature"
+    },
+    {
+      "name": "other machine",
+      "token": "SC1.eyJ2IjoxLCJsaWQiOiJURVNUVkVDVE9SMDEiLCJtaWQiOiJCQzRGLTdEMjktOTFBNi1FM0YyIiwidHlwZSI6IlByb2Zlc3Npb25hbCIsInRvIjoiVGVzdCBDb21wYW55IiwidW50aWwiOiJsaWZldGltZSIsImlhdCI6IjIwMjYtMTItMTYifQ.MEQCIDxKu506kpGTW61LnWyjjqN4mDhPD9dPHTv-lsPl9Ze3AiA1bQH0LHhN3dLk8NKyJcfibZ0NbbrThrpsJxUqSLHiqQ",
+      "machineId": "0000-0000-0000-0000",
+      "expect": "wrong-machine"
+    },
+    {
+      "name": "garbage",
+      "token": "hello",
+      "expect": "malformed"
+    }
+  ]
+}

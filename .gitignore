@@ -1,0 +1,12 @@
+# Never commit the license signing key (see license-generator/keys/README.txt)
+*.pem
+!shared/**/*public*.pem
+*.key
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Local databases and logs
+*.db
+*.log

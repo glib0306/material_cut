@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartCut User Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+  :root { --navy: #0b1f4d; --blue: #1565c0; --ink: #0f172a; --muted: #475569; --line: #cbd5e1; --soft: #eff6ff; --green: #15803d; --amber: #b45309; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3, h4 { color: var(--navy); line-height: 1.25; page-break-after: avoid; break-after: avoid; }
+  h1 { font-size: 21pt; margin: 0 0 10pt; padding-bottom: 6pt; border-bottom: 3px solid var(--blue); }
+  h2 { font-size: 14pt; margin: 18pt 0 6pt; }
+  h3 { font-size: 11.5pt; margin: 14pt 0 4pt; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  .chapter { page-break-before: always; break-before: page; }
+  .num { color: var(--blue); margin-right: 6pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; break-inside: avoid; }
+  th { background: var(--navy); color: #fff; text-align: left; padding: 5pt 6pt; font-weight: 600; }
+  td { border-bottom: 1px solid var(--line); padding: 4pt 6pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; }
+  figure { margin: 8pt 0 12pt; page-break-inside: avoid; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: 118mm; border: 1px solid var(--line); border-radius: 4pt; }
+  figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 3pt; font-style: italic; }
+  .ui { font-weight: 600; color: var(--navy); background: #e8eefc; padding: 0 3pt; border-radius: 3pt; white-space: nowrap; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f1f5f9; padding: 0 3pt; border-radius: 3pt; }
+  pre { font-family: Consolas, monospace; font-size: 8.8pt; background: #f1f5f9; border: 1px solid var(--line); border-radius: 4pt; padding: 6pt 8pt; white-space: pre-wrap; page-break-inside: avoid; }
+  .box { border-left: 4px solid var(--blue); background: var(--soft); padding: 6pt 10pt; margin: 8pt 0 10pt; border-radius: 0 4pt 4pt 0; page-break-inside: avoid; break-inside: avoid; }
+  .box.tip { border-color: var(--green); background: #f0fdf4; }
+  .box.warn { border-color: var(--amber); background: #fffbeb; }
+  .box b:first-child { display: block; margin-bottom: 2pt; color: var(--navy); }
+  .steps { counter-reset: s; list-style: none; padding-left: 0; }
+  .steps > li { counter-increment: s; position: relative; padding-left: 26pt; margin-bottom: 6pt; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 18pt; height: 18pt; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 9pt; text-align: center; line-height: 18pt; }
+  /* cover */
+  .cover { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-top { background: linear-gradient(135deg, #0b1f4d, #1565c0); color: #fff; border-radius: 8pt; padding: 34mm 16mm 26mm; }
+  .cover-top h1 { color: #fff; border: 0; font-size: 34pt; margin: 0; }
+  .cover-top .sub { font-size: 15pt; opacity: .92; margin-top: 4pt; }
+  .cover-top .tag { margin-top: 18mm; font-size: 11pt; opacity: .85; max-width: 140mm; }
+  .cover-meta { font-size: 9.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6pt; }
+  .cover-meta table td { border: 0; background: none !important; padding: 1pt 8pt 1pt 0; }
+  /* contents */
+  .toc { columns: 2; column-gap: 12mm; font-size: 10pt; }
+  .toc div { break-inside: avoid; margin-bottom: 2pt; }
+  .toc .c { font-weight: 700; color: var(--navy); margin-top: 6pt; }
+  .toc .s { padding-left: 12pt; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+  .shape-svg { width: 100%; height: 34mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ COVER -->
+<section class="cover">
+  <div class="cover-top">
+    <h1>SmartCut</h1>
+    <div class="sub">Intelligent Material Cutting Optimization System</div>
+    <div class="sub" style="font-size:20pt;margin-top:14mm;font-weight:600">User Guide</div>
+    <div class="tag">Plan cutting of bars, profiles and sheets of glass, wood and metal. Use less material, make fewer cuts, and keep track of stock and remnants. Works fully offline on Windows and Android.</div>
+  </div>
+  <div class="cover-meta">
+    <table>
+      <tr><td>Applies to</td><td>SmartCut Desktop 1.0 for Windows, SmartCut for Android 1.0 (engine smartcut-core 1.0.0)</td></tr>
+      <tr><td>Audience</td><td>Production planners, cutting-shop staff and administrators</td></tr>
+      <tr><td>Edition</td><td>December 2026</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ CONTENTS -->
+<section class="chapter">
+<h1>Contents</h1>
+<div class="toc">
+  <div class="c">1 Introduction</div><div class="s">What SmartCut does · Key terms · System requirements</div>
+  <div class="c">2 Installing and starting</div><div class="s">Windows · Android · Where your data is kept</div>
+  <div class="c">3 The workspace</div><div class="s">Tabs · Current project · Messages</div>
+  <div class="c">4 Quick start: your first cutting plan</div>
+  <div class="c">5 Projects</div><div class="s">Create, open, duplicate, archive · Revisions and status</div>
+  <div class="c">6 Materials and stock</div><div class="s">Bars (1D) and sheets (2D) · Prices · Profile height</div>
+  <div class="c">7 Parts</div><div class="s">Adding parts · Paste a list · Import CSV/Excel · Rotation and grain</div>
+  <div class="c">8 Part shapes</div><div class="s">Shape types · Custom outlines and DXF · Mitred bar ends · How shapes are cut</div>
+  <div class="c">9 Cutting options and optimization</div><div class="s">Cutting methods · Options · Advanced settings · Goals</div>
+  <div class="c">10 Reading the results</div><div class="s">Options A, B, C · Layouts · Metrics · Tables</div>
+  <div class="c">11 Editing a layout by hand</div>
+  <div class="c">12 Approve, print, export, confirm production</div>
+  <div class="c">13 Remnant inventory</div>
+  <div class="c">14 Settings</div><div class="s">General · Units · Defaults · Backup and restore · Production log</div>
+  <div class="c">15 License activation</div>
+  <div class="c">16 Moving projects between devices</div>
+  <div class="c">17 SmartCut for Android</div>
+  <div class="c">18 Troubleshooting and FAQ</div>
+  <div class="c">Appendix A Import file columns</div>
+  <div class="c">Appendix B Shape parameter reference</div>
+  <div class="c">Appendix C Metrics and how they are calculated</div>
+</div>
+</section>
+
+<!-- ============================================================ 1 -->
+<section class="chapter">
+<h1><span class="num">1</span>Introduction</h1>
+<h2>What SmartCut does</h2>
+<p>SmartCut works out how to cut the parts you need from the stock you have, with as little waste as possible. You enter your materials and stock, list the parts with their sizes and quantities, and press <span class="ui">Optimize cutting</span>. SmartCut then gives you <b>three different cutting plans</b>, each with a clear diagram of every bar or sheet, a cut sequence, and a full material count.</p>
+<ul>
+  <li><b>1D cutting</b> covers bars, profiles, pipes and tubes, cut to length. Square or mitred (angled) ends are both supported.</li>
+  <li><b>2D cutting</b> covers sheets of glass, wood, board and metal. Parts can be rectangles or any other outline: triangles, trapezoids, circles, arches, L-shapes, polygons or a drawing imported from CAD.</li>
+  <li>Every plan is checked by an <b>independent verifier</b> before you see it. It rejects any plan with overlapping parts, too little cutting gap, parts outside the stock, a forbidden rotation, too many parts or not enough stock.</li>
+  <li>Approved plans become <b>production records</b>. When you confirm production, SmartCut deducts the stock used and adds the reusable off-cuts to the <b>remnant inventory</b>, so later jobs can use them first.</li>
+  <li>With a license, you can <b>export and print</b> job reports as Excel, Word and PDF files, with all the cutting diagrams.</li>
+  <li><b>Offline:</b> SmartCut needs no internet connection, account or cloud service. All data stays on your computer or phone.</li>
+</ul>
+
+<h2>Key terms</h2>
+<table class="wrap">
+  <tr><th style="width:30%">Term</th><th>Meaning</th></tr>
+  <tr><td>Material</td><td>A kind of stock, for example <i>Glass 6 mm</i> or <i>Aluminium profile 40×40</i>. A material is either a <b>bar (1D)</b> or a <b>sheet (2D)</b>. Parts are only cut from stock of their own material.</td></tr>
+  <tr><td>Stock</td><td>The bars or sheets you have available: size, quantity and, if known, unit price.</td></tr>
+  <tr><td>Part</td><td>A piece you need to cut: ID, name, material, size, quantity, and optionally its shape.</td></tr>
+  <tr><td>Pattern</td><td>The layout of parts on one bar or sheet. A pattern is often repeated on several identical pieces of stock ("cut this pattern on 13 sheets").</td></tr>
+  <tr><td>Kerf</td><td>The width of material the saw blade removes in each cut. For glass, the <b>scoring allowance</b> plays the same role. For CNC, it is the tool width or spacing between outlines.</td></tr>
+  <tr><td>Edge trim</td><td>A strip removed from every edge of a sheet, or from each end of a bar, before cutting. It is used for damaged or uneven edges.</td></tr>
+  <tr><td>Remnant</td><td>An off-cut large enough to use again, at least the <b>minimum reusable remnant</b> size. Smaller off-cuts count as <b>scrap</b>.</td></tr>
+  <tr><td>Guillotine cut</td><td>A straight cut from one edge of the piece to the other, as made by a panel saw or by scoring and breaking glass.</td></tr>
+  <tr><td>Utilization</td><td>Finished part length or area ÷ consumed stock length or area, in percent. Higher is better.</td></tr>
+  <tr><td>Alternative</td><td>One of the three plans SmartCut offers for a run: <b>A</b> minimum stock &amp; waste, <b>B</b> minimum cutting operations, <b>C</b> balanced.</td></tr>
+</table>
+
+<h2>System requirements</h2>
+<table>
+  <tr><th>Platform</th><th>Requirement</th></tr>
+  <tr><td>Windows</td><td>Windows 10 or 11, 64-bit. About 300 MB disk space. A screen of 1366 × 768 or larger is recommended. A webcam is optional and only used to scan the license QR code.</td></tr>
+  <tr><td>Android</td><td>Android 5.0 (API 21) or newer, phone or tablet. No special permissions are needed. The camera is optional, for license scanning.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="chapter">
+<h1><span class="num">2</span>Installing and starting</h1>
+<h2>Windows</h2>
+<p>SmartCut for Windows is delivered as a ready-to-run folder named <code>SmartCut-win32-x64</code>. No installer or administrator rights are needed.</p>
+<ol class="steps">
+  <li>Copy the <code>SmartCut-win32-x64</code> folder to a permanent place, for example <code>C:\Programs\SmartCut</code>.</li>
+  <li>Double-click <code>SmartCut.exe</code>. To start it more easily next time, right-click the file and choose <i>Pin to Start</i> or <i>Send to › Desktop (create shortcut)</i>.</li>
+  <li>On first start, SmartCut creates an empty database. Begin by adding your materials (Chapter 6).</li>
+</ol>
+<div class="box warn"><b>Updating</b>Replace the program folder with the new version. Your data is kept separately and is not affected. Make a backup first anyway (<span class="ui">Settings › Backup data</span>).</div>
+
+<h2>Android</h2>
+<ol class="steps">
+  <li>Copy the SmartCut <code>.apk</code> file to the device, or download it from your supplier.</li>
+  <li>Open the file. If Android asks, allow installation from this source for the app you used to open it.</li>
+  <li>Start <b>SmartCut</b> from the app list.</li>
+</ol>
+
+<h2>Where your data is kept</h2>
+<p>Each device keeps its own local database. Projects, materials, stock, remnants, plans and the production log are all stored there.</p>
+<table>
+  <tr><th>Device</th><th>Location</th></tr>
+  <tr><td>Windows</td><td><code>%APPDATA%\SmartCut\data\smartcut.db</code>. The exact path is shown under <span class="ui">Settings › Data management</span>.</td></tr>
+  <tr><td>Android</td><td>The app's private storage. Use <span class="ui">Settings › Backup</span> to save a copy.</td></tr>
+</table>
+<p>Every change is saved immediately and safely. SmartCut writes to a temporary file first and keeps a backup copy. If the computer loses power during a save, the last good state is restored automatically on the next start.</p>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="chapter">
+<h1><span class="num">3</span>The workspace</h1>
+<figure><img src="img/01-projects.png"><figcaption>Figure 3-1. The Projects tab, with the main tabs across the top and the current project at the top right.</figcaption></figure>
+<h2>Main tabs</h2>
+<table>
+  <tr><th style="width:22%">Tab</th><th>Use it to…</th></tr>
+  <tr><td>Projects</td><td>Create, open, duplicate, archive, export and import jobs. The overview tiles show active projects, materials, stock pieces and reusable remnants.</td></tr>
+  <tr><td>Optimize</td><td>Check the job's stock and parts, add parts quickly, choose the cutting method and options, and run the optimizer.</td></tr>
+  <tr><td>Materials</td><td>Maintain materials and stock: sizes, quantities and prices.</td></tr>
+  <tr><td>Parts</td><td>Enter and edit the parts of the current project, including shapes. Import lists from CSV or Excel.</td></tr>
+  <tr><td>Results</td><td>Compare the three plans, view and edit layouts, approve, print, export and confirm production.</td></tr>
+  <tr><td>Remnants</td><td>See and manage reusable off-cuts.</td></tr>
+  <tr><td>Settings</td><td>Units, defaults, license activation, backup and restore, and the production log.</td></tr>
+</table>
+<h2>Current project</h2>
+<p>The box at the top right shows the project you are working on: its code, name and status (<b>DRAFT</b>, <b>APPROVED</b>, <b>COMPLETED</b>…). The Optimize, Parts and Results tabs always work on this project. To switch projects, open another one from the Projects tab.</p>
+<h2>Messages</h2>
+<p>Short confirmations, such as "Part P3 saved", appear at the bottom right and disappear on their own. Errors appear in red and say what to correct. SmartCut never saves an invalid entry: a part with a negative size or a fractional quantity, for example, is refused with a clear message.</p>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="chapter">
+<h1><span class="num">4</span>Quick start: your first cutting plan</h1>
+<p>This example cuts window glass from 3000 × 6000 mm sheets. It takes about five minutes.</p>
+<ol class="steps">
+  <li><b>Add the material.</b> Open <span class="ui">Materials</span> and click <span class="ui">Add material</span>. Enter the name <i>Glass 6mm</i>, choose the type <i>Sheet (2D)</i> and the thickness 6 mm, then save.</li>
+  <li><b>Add the stock.</b> Click <span class="ui">Add stock</span>, choose <i>Glass 6mm</i>, and enter width 3000, length 6000, quantity 100 and, if you know it, the unit price.</li>
+  <li><b>Create a project.</b> Open <span class="ui">Projects</span>, click <span class="ui">New project</span>, enter a name (for example <i>Office windows – Block A</i>) and, optionally, a customer. The new project becomes the current project.</li>
+  <li><b>Enter the parts.</b> Open <span class="ui">Parts</span> and click <span class="ui">Add part</span>. For each window, enter an ID, a name, the material, the width, length and quantity. Click <span class="ui">Save &amp; add another</span> to continue with the next part.</li>
+  <li><b>Choose the cutting options.</b> Open <span class="ui">Optimize</span>. Under <i>Cutting options</i>, select <i>Glass (score &amp; break)</i> and enter the scoring allowance and the edge trim.</li>
+  <li><b>Optimize.</b> Click the green <span class="ui">Optimize cutting</span> button. A progress bar shows the search. When it finishes, SmartCut opens the Results tab.</li>
+  <li><b>Choose a plan.</b> Compare Options A, B and C on the left. Page through the layouts with ‹ and ›.</li>
+  <li><b>Approve.</b> Click <span class="ui">Approve plan</span>. With a license, you can now print the plan or export it to PDF, Excel or Word for the shop floor.</li>
+  <li><b>Confirm production.</b> After cutting, click <span class="ui">Confirm production</span>. The stock used is deducted, and the reusable off-cuts are added to the remnant inventory.</li>
+</ol>
+<figure><img src="img/04-optimize-before.png"><figcaption>Figure 4-1. The Optimize tab before a run: stock (1), parts (2), quick part entry (3), the goal and the cutting options.</figcaption></figure>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="chapter">
+<h1><span class="num">5</span>Projects</h1>
+<p>A project is one job or order. It holds its parts, its own cutting options and every plan calculated for it.</p>
+<h2>Working with projects</h2>
+<table>
+  <tr><th style="width:26%">Action</th><th>How</th></tr>
+  <tr><td>Create</td><td><span class="ui">New project</span>. Enter a name, an optional customer and an optional note. SmartCut assigns the next project code, for example <i>PRJ-0002</i>. New projects start with the default cutting options from Settings.</td></tr>
+  <tr><td>Open</td><td><span class="ui">Open</span> on the project's row. It becomes the current project.</td></tr>
+  <tr><td>Find</td><td>Type in the search box (name, code or customer). The filter next to it shows open projects, or only projects with one status (draft, approved, completed, archived).</td></tr>
+  <tr><td>Edit details</td><td>Pencil icon: change the name, customer or note.</td></tr>
+  <tr><td>Duplicate</td><td>Copy icon: a new draft with the same parts and options. Use it for repeat orders.</td></tr>
+  <tr><td>Export</td><td>Download icon: save the project as a file to move it to another device (Chapter 16).</td></tr>
+  <tr><td>Archive / Reopen</td><td>Archive icon: hides finished projects from the normal list. Nothing is deleted.</td></tr>
+  <tr><td>Delete</td><td>Bin icon: deletes a project and its plans. Projects with confirmed production records cannot be deleted; archive them instead.</td></tr>
+</table>
+<h2>Status and revisions</h2>
+<table>
+  <tr><th style="width:22%">Status</th><th>Meaning</th></tr>
+  <tr><td>Draft</td><td>Parts are being entered or plans are being compared.</td></tr>
+  <tr><td>Approved</td><td>One plan has been approved for production.</td></tr>
+  <tr><td>Completed</td><td>Production of the approved plan has been confirmed and the inventory updated.</td></tr>
+  <tr><td>Archived</td><td>Put away. Use <span class="ui">Reopen</span> to bring it back.</td></tr>
+</table>
+<p>Every change to the parts or cutting options raises the project's <b>revision</b> (column <i>Rev.</i>). Plans calculated for an older revision are kept for reference but marked as outdated. If you change an approved project, its approval is withdrawn automatically, because the approved plan no longer matches the input.</p>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="chapter">
+<h1><span class="num">6</span>Materials and stock</h1>
+<figure><img src="img/02-materials.png"><figcaption>Figure 6-1. The Materials tab: each stock item with its type, size, quantity and price. Below are the details and a size preview of the selected item.</figcaption></figure>
+<h2>Materials</h2>
+<p>Click <span class="ui">Add material</span> and fill in:</p>
+<table class="wrap">
+  <tr><th style="width:28%">Field</th><th>Description</th></tr>
+  <tr><td>Name</td><td>A clear name, for example <i>Plywood 18mm</i>.</td></tr>
+  <tr><td>Type</td><td><b>Sheet (2D)</b> for panels and glass, <b>Bar (1D)</b> for profiles, pipes and tubes. The type cannot be changed once stock or parts use the material.</td></tr>
+  <tr><td>Thickness (optional)</td><td>For reference. Materials of different thickness are never mixed.</td></tr>
+  <tr><td>Profile height (1D only)</td><td>The height of the bar in the plane in which mitre cuts are made, in mm. It is <b>required</b> for parts with angled (mitred) ends (Section 8.4).</td></tr>
+  <tr><td>Has grain direction</td><td>Turn on for wood with a visible grain, or for brushed metal. Parts marked <i>Follow grain</i> are then never rotated by 90°.</td></tr>
+  <tr><td>Note</td><td>Free text.</td></tr>
+</table>
+<h2>Stock</h2>
+<p>Click <span class="ui">Add stock</span>, choose the material and enter:</p>
+<ul>
+  <li><b>Size:</b> the length for a bar, or the width × length for a sheet, in the length unit set in Settings.</li>
+  <li><b>Quantity:</b> the number of pieces available. The optimizer never plans more pieces than this. If there is not enough stock, the plan is marked <i>incomplete</i> and lists the missing parts.</li>
+  <li><b>Unit price and currency</b> (optional). Leave the price empty if you do not know it. SmartCut never treats an unknown price as zero, so the cost is simply not calculated.</li>
+  <li><b>Label</b> (optional), for example <i>Glass 3000×6000</i>, shown in plans and reports.</li>
+</ul>
+<p>You can register several stock sizes for one material. The optimizer then picks the best mix, and it uses available remnants first when <i>Use remnants first</i> is on.</p>
+<div class="box tip"><b>Tip</b>For sheets, <i>length</i> is the X direction (horizontal in the diagrams) and <i>width</i> is the Y direction. If a material has a grain, enter the sheet so that the grain runs along the length.</div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="chapter">
+<h1><span class="num">7</span>Parts</h1>
+<figure><img src="img/03-parts.png"><figcaption>Figure 7-1. The Parts tab. Each part type has a colour, which is used again in every diagram.</figcaption></figure>
+<h2>Adding and editing a part</h2>
+<p>Click <span class="ui">Add part</span>, or double-click a row (or click its pencil icon) to edit it.</p>
+<table class="wrap">
+  <tr><th style="width:28%">Field</th><th>Description</th></tr>
+  <tr><td>Part ID</td><td>A short code that is unique in the project, for example <i>A</i> or <i>W-12</i>. SmartCut suggests the next free code.</td></tr>
+  <tr><td>Part name</td><td>A readable name, for example <i>Window A</i>.</td></tr>
+  <tr><td>Material</td><td>The material to cut it from. The form adapts: sheets need width and length, bars only length.</td></tr>
+  <tr><td>Width (W), Length (L)</td><td>For shaped parts, the size of the surrounding rectangle (bounding box). See Chapter 8.</td></tr>
+  <tr><td>Quantity</td><td>A whole number, 1 or more.</td></tr>
+  <tr><td>Allow 90° rotation</td><td>Sheets: whether the part may be turned 90° to fit better. Turn it off for patterned glass, printed panels and similar parts.</td></tr>
+  <tr><td>Follow material grain</td><td>Shown when the material has a grain. The part keeps the grain direction and is not turned 90°.</td></tr>
+  <tr><td>May be turned over</td><td>Bars with mitred ends: whether the piece may be laid upside down on the bar. See Section 8.4.</td></tr>
+  <tr><td>Note</td><td>Free text, also shown in reports.</td></tr>
+</table>
+<p>The preview on the right of the form draws the part to scale as you type. Click <span class="ui">Save &amp; add another</span> to enter long lists quickly.</p>
+
+<h2>Quick part entry</h2>
+<p>The Optimize tab has a <b>Quick part entry</b> box: choose the material (and, for sheets, a shape), type the sizes and quantity, then click <span class="ui">Add part</span>. SmartCut gives the part the next free code.</p>
+
+<h2>Paste a list</h2>
+<p>Click <span class="ui">Paste list</span>, choose one material for all rows, and paste one part per line. Commas, semicolons and tabs all work as separators, so you can copy cells directly from Excel.</p>
+<pre>Sheets:  ID, name, length, width, quantity
+         A, Window A, 1500, 1200, 80
+Bars:    ID, name, length, quantity
+         R1, Rail, 2000, 12</pre>
+
+<h2>Import from CSV or Excel</h2>
+<p>Click <span class="ui">Import (CSV / Excel)</span> and choose a <code>.csv</code> or <code>.xlsx</code> file. SmartCut matches the columns by their headers (see Appendix A), shows a preview, and lists any problems it finds. Rows without a recognised material use the material you choose in the dialog. Sizes in files are read as millimetres.</p>
+<div class="box"><b>All or nothing</b>Every row of a paste or an import is checked before anything is saved. If any row is invalid, nothing is added, and the message lists the rows to correct (for example "Row 4: quantity must be a whole number of 1 or more").</div>
+<p>To delete parts, tick them and click <span class="ui">Delete</span>.</p>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="chapter">
+<h1><span class="num">8</span>Part shapes</h1>
+<p>A part does not have to be a rectangle. For every part, its <b>width × length</b> is the size of the rectangle that just encloses it (the bounding box). The <b>shape</b> describes the outline inside that box.</p>
+<h2>8.1 Choosing a shape</h2>
+<p>In the part form, under <b>Shape</b>, click one of the shape buttons. The fields for that shape appear below, and the preview updates at once.</p>
+<figure><img src="img/s2-part-editor.png"><figcaption>Figure 8-1. Editing an arched door. The dashed line in the preview is the bounding box (700 × 1000 mm); the green area is the part.</figcaption></figure>
+<table class="wrap">
+  <tr><th style="width:22%">Shape</th><th>Fields and notes</th></tr>
+  <tr><td>Rectangle</td><td>The default.</td></tr>
+  <tr><td>Triangle</td><td><i>Apex from left edge</i>: where the tip is, measured along the length. The base runs along the bottom edge. Buttons give a <b>right angle left</b>, an <b>isosceles</b> triangle or a <b>right angle right</b>.</td></tr>
+  <tr><td>Trapezoid</td><td><i>Top edge length</i> and <i>Top edge starts at</i>. The bottom edge is the full length. <span class="ui">Centre the top edge</span> makes it symmetrical.</td></tr>
+  <tr><td>Parallelogram</td><td><i>Slant offset</i>: how far the top edge is shifted to the right.</td></tr>
+  <tr><td>Circle</td><td>The diameter is the length. Set the width to the same value.</td></tr>
+  <tr><td>Ellipse / oval</td><td>Fills the width × length box.</td></tr>
+  <tr><td>Regular polygon</td><td><i>Number of sides</i> (3–64), for example 6 for a hexagon. The bottom edge is flat.</td></tr>
+  <tr><td>Arched (window)</td><td><i>Arch height (rise)</i>: the height of the curved top. Half the length gives a semicircle (button <span class="ui">Semicircle</span>).</td></tr>
+  <tr><td>L-shape</td><td><i>Notch length</i> and <i>Notch width</i>: the rectangle cut away from the top-right corner.</td></tr>
+  <tr><td>Custom outline</td><td>Any outline without self-crossings, entered as points or imported from DXF (Section 8.2).</td></tr>
+</table>
+<p>Below the fields, SmartCut shows the part's true area and the share of its bounding box it fills. If a value is not possible (for example, a notch larger than the part), a warning explains why, and the part cannot be saved until you fix it.</p>
+<figure><img src="img/s1-parts.png" style="max-height:92mm"><figcaption>Figure 8-2. The parts list shows a small outline and a description of each shape.</figcaption></figure>
+
+<h2>8.2 Custom outlines and DXF import</h2>
+<p><b>Typing points.</b> Choose <i>Custom outline</i> and enter one corner per line as <code>x, y</code>, in the current length unit. <i>y</i> is measured <b>downwards</b> from the top edge. The outline is scaled to fit the part's width × length. <span class="ui">Set size from points</span> instead sets the part's size from the points you entered.</p>
+<pre>0, 0
+800, 0
+800, 300
+400, 600
+0, 600</pre>
+<p><b>Importing a DXF drawing</b> (Windows). Click <span class="ui">Import outline from DXF…</span> and choose a <code>.dxf</code> file exported from your CAD program. SmartCut reads closed polylines (including arcs), circles, full ellipses, and lines or arcs that join into a closed loop. It uses the <b>largest closed outline</b> and sets the part's size from it. Smaller outlines, such as holes, and entities like text and dimensions are ignored, and the message says what was ignored. Draw the part in millimetres at 1:1 scale.</p>
+
+<h2>8.3 How shaped parts are cut</h2>
+<p>How shaped parts are nested depends on the cutting method chosen on the Optimize tab:</p>
+<table class="wrap">
+  <tr><th style="width:26%">Method</th><th>What SmartCut does</th></tr>
+  <tr><td>Saw, Glass, Shear (straight cuts)</td><td>These tools only cut straight lines, so each shaped part is first cut out as its <b>rectangular blank</b> (the bounding box) and then trimmed to shape. <b>Two identical triangles or trapezoids</b> are cut head-to-tail from <b>one</b> blank, the second turned 180°. They share the slanted cut, with exactly one kerf between them. The diagram shows the blank as a dashed rectangle around the part.</td></tr>
+  <tr><td>CNC contour (router, laser, waterjet)</td><td>The machine follows the outline, so SmartCut nests the <b>true shapes</b>. Slanted and round parts interlock, keeping at least the tool width between outlines. Parts may turn 180°, and 90° or 270° when rotation is allowed.</td></tr>
+</table>
+<div class="two">
+  <figure><img src="img/s7-results-saw.png"><figcaption>Figure 8-3. Saw: the trapezoids are paired into parallelogram blanks; circles and the arch are cut from blanks.</figcaption></figure>
+  <figure><img src="img/s5-results-cnc.png"><figcaption>Figure 8-4. CNC: the same parts nested by their true outlines.</figcaption></figure>
+</div>
+<div class="box"><b>Turning by 180°</b>A part turned 180° keeps the direction of the grain or the coating, so SmartCut always allows it, even when 90° rotation is off. A turned part is marked with ⟲ in the diagram, and a part rotated 90° with ↻.</div>
+
+<h2>8.4 Mitred bar ends</h2>
+<p>For bar materials, the Shape section is called <b>End cuts</b>. Choose a preset (<i>Square ends</i>, <i>Frame 45° / 45°</i>, <i>45° / square</i>, <i>Parallel 45°</i>), or enter the <b>left</b> and <b>right end angle</b> yourself.</p>
+<ul>
+  <li>The angle is measured between the cut and the bar; 90° is a square cut.</li>
+  <li>Below 90°, the <b>top</b> edge is longer at that end. Above 90°, the bottom edge is longer.</li>
+  <li>The part's <b>length is the long point</b>, its longest edge.</li>
+  <li>The material must have a <b>profile height</b> (Chapter 6). SmartCut uses it to calculate the short edge and the space the part takes on the bar.</li>
+</ul>
+<figure><img src="img/s4-part-editor-mitre.png" style="max-height:95mm"><figcaption>Figure 8-5. A 1200 mm frame piece with 45° mitres at both ends on a 40 mm tube.</figcaption></figure>
+<p><b>May be turned over.</b> When this is on, SmartCut may lay every second piece upside down. Neighbouring 45° ends are then parallel and share <b>one</b> cut, without a wasted triangle between them. Turn it off for mouldings and profiles with a visible face side, where every piece must keep the same side up.</p>
+<p>In the bar diagram, angled cuts are drawn as slanted red lines and numbered in cutting order.</p>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="chapter">
+<h1><span class="num">9</span>Cutting options and optimization</h1>
+<p>Each project keeps its own cutting options on the Optimize tab. Changes are marked unsaved until you click <span class="ui">Save</span> in the card header, and they are saved automatically when you run the optimizer. New projects start from the defaults under <span class="ui">Settings › Default cutting parameters</span>.</p>
+<h2>Cutting options</h2>
+<table class="wrap">
+  <tr><th style="width:30%">Option</th><th>Description</th></tr>
+  <tr><td>Cutting method</td><td><b>Saw (kerf)</b>, <b>Glass (score &amp; break)</b>, <b>Shear / knife</b> or <b>CNC contour (router, laser, waterjet)</b>. Glass layouts are always guillotine layouts.</td></tr>
+  <tr><td>Kerf (blade width)</td><td>Material removed by one cut, in mm. For CNC, this is the tool width or spacing kept between outlines.</td></tr>
+  <tr><td>Scoring allowance</td><td>Glass only: the gap kept between parts for scoring and breaking.</td></tr>
+  <tr><td>Edge trim (per side)</td><td>Removed from every sheet edge, or from each bar end, before parts are placed.</td></tr>
+  <tr><td>Minimum reusable remnant</td><td>Off-cuts at least this size are kept as remnants. For bars, this is the length; for sheets, the shorter side. Smaller off-cuts count as scrap.</td></tr>
+  <tr><td>Allow part rotation (90°)</td><td>A global switch. When it is on, each part's own rotation and grain settings still apply.</td></tr>
+  <tr><td>Guillotine cuts only</td><td>Restricts sheet layouts to edge-to-edge cuts (for panel saws). Always on for glass, and not used for CNC.</td></tr>
+  <tr><td>Time limit</td><td>How long the search may run, in seconds (1–600). Longer searches can find slightly better plans for large jobs.</td></tr>
+  <tr><td>Use remnants first</td><td>Available remnants of the material are used before new stock.</td></tr>
+</table>
+<h2>Advanced settings</h2>
+<p>Click <span class="ui">Show advanced settings</span> to see these options:</p>
+<table class="wrap">
+  <tr><th style="width:30%">Option</th><th>Description</th></tr>
+  <tr><td>Setup weight</td><td>How much one pattern change (machine setup) counts compared with one cut, when SmartCut looks for the fewest operations.</td></tr>
+  <tr><td>Cost per cut</td><td>Optional labour cost of one cut, in the stock's currency. When it is set, plan costs include cutting labour.</td></tr>
+  <tr><td>Balanced: material / operations weight</td><td>How Option C weighs material (cost when all prices are known, otherwise stock used) against cutting operations.</td></tr>
+  <tr><td>Random seed</td><td>Makes a run repeatable: the same input, seed and time limit give the same plans.</td></tr>
+</table>
+<h2>Optimization goal and running</h2>
+<p>SmartCut always calculates all three alternatives. The <b>Optimization goal</b> (<i>Maximum material utilization</i>, <i>Minimum cutting operations</i> or <i>Balanced</i>) only decides which one is shown first.</p>
+<p>Click <span class="ui">Optimize cutting</span>. Before the run starts, SmartCut checks the input. Errors, such as a part larger than all stock or a part that only fits when rotated while rotation is off, are listed and must be fixed first. Warnings, such as too little stock for all parts, let the run continue. During the run, the progress bar shows the best utilization found so far. You can <b>cancel</b> at any time: SmartCut then keeps the best checked plans found up to that point.</p>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="chapter">
+<h1><span class="num">10</span>Reading the results</h1>
+<figure><img src="img/06-results.png"><figcaption>Figure 10-1. The Results tab: alternatives (left), the cutting layout (centre), and pattern and job details (right).</figcaption></figure>
+<h2>The three alternatives</h2>
+<table class="wrap">
+  <tr><th style="width:30%">Option</th><th>Best for</th></tr>
+  <tr><td>A – Minimum stock &amp; waste</td><td>The fewest stock pieces, then the least scrap and kerf loss.</td></tr>
+  <tr><td>B – Minimum cutting operations</td><td>The fewest cuts plus pattern changes, so the job is quickest to cut.</td></tr>
+  <tr><td>C – Balanced cost / time</td><td>A weighted balance of material (or cost) and cutting work.</td></tr>
+</table>
+<p>The percentages on each option card are the utilization per material. If two goals lead to the same plan, SmartCut shows the next-best <i>different</i> plan and explains this under <b>Notes</b>. If the job allows fewer than three different plans, fewer are shown. SmartCut never invents a plan to fill the list.</p>
+<h2>The cutting layout</h2>
+<ul>
+  <li>Page through the patterns with <b>‹</b> and <b>›</b>. The line above the diagram names the material, the stock item and how many pieces to cut with this pattern.</li>
+  <li>Zoom with the mouse wheel or the + and − buttons, and drag to move around. The frame button fits the diagram back into view.</li>
+  <li>Coloured shapes are parts, labelled with their ID and size. <span style="color:#15803d;font-weight:600">Green hatched</span> areas are reusable remnants (labelled with their size). Grey hatched areas are scrap.</li>
+  <li>Turn on <span class="ui">Cut sequence</span> to show numbered red cut lines in cutting order (for bars, and for guillotine sheet layouts). Free-form sheet layouts give an estimated cut count, marked ≈.</li>
+  <li><span class="ui">All layouts</span> shows every pattern of the plan on one page.</li>
+</ul>
+<figure><img src="img/08-results-1d.png" style="max-height:100mm"><figcaption>Figure 10-2. A bar pattern with the cut sequence: three cuts; the green end is a reusable remnant.</figcaption></figure>
+<h2>Details and tables</h2>
+<p>On the right, <b>Sheet details</b> or <b>Bar details</b> describe the pattern on screen, and <b>Cutting list (this pattern)</b> lists the parts on one piece. <b>Overall summary</b> covers the whole job: stock pieces, parts produced and required, material used, waste, cuts and patterns, and estimated cost.</p>
+<p>The tabs under the diagram give the full tables:</p>
+<table>
+  <tr><th style="width:30%">Tab</th><th>Content</th></tr>
+  <tr><td>Required vs produced</td><td>Every part, with its size, shape, the quantity required, produced and missing.</td></tr>
+  <tr><td>Patterns</td><td>Every pattern, with its stock, repeat count, parts, cuts and utilization.</td></tr>
+  <tr><td>Stock consumption</td><td>Per stock item: available, used and left after the job.</td></tr>
+  <tr><td>Remnants</td><td>The off-cuts this plan will produce, marked reusable or scrap.</td></tr>
+  <tr><td>Compare alternatives</td><td>All metrics of Options A, B and C side by side.</td></tr>
+</table>
+<figure><img src="img/07-results-compare.png" style="max-height:95mm"><figcaption>Figure 10-3. Compare alternatives.</figcaption></figure>
+<div class="box warn"><b>Incomplete plans</b>If there is not enough stock, the plan is marked <i>incomplete</i>, and the missing quantities are listed in red. Add stock or reduce the quantities, then optimize again. An incomplete plan cannot be approved.</div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="chapter">
+<h1><span class="num">11</span>Editing a layout by hand</h1>
+<p>Sometimes you know something the optimizer does not, such as a flaw in one sheet. You can then adjust a layout yourself:</p>
+<ol class="steps">
+  <li>On the Results tab, open the pattern and click <span class="ui">Edit layout</span>.</li>
+  <li><b>Sheets:</b> drag a part to move it, in 1 mm steps. Select a part and click <span class="ui">Rotate 90°</span> to rotate it, or <span class="ui">Turn 180°</span> for shaped parts. Two parts that share one blank move together.<br><b>Bars:</b> select a part and use <span class="ui">◀ Move left</span> or <span class="ui">Move right ▶</span> to change the order. For mitred parts, <span class="ui">Turn over</span> lays the piece upside down. Positions always follow the cut rules.</li>
+  <li>SmartCut checks every change at once. Parts that overlap, sit too close to another part or lie outside the stock get a <b>red outline</b>, and the problem count is shown.</li>
+  <li>When the layout is <span style="color:#15803d;font-weight:600">valid</span>, click <span class="ui">Save as new alternative</span>. The edited plan is checked again and stored next to the original plans. Click <span class="ui">Discard</span> to drop the changes.</li>
+</ol>
+<p>The original plans never change, so you can always go back to them.</p>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="chapter">
+<h1><span class="num">12</span>Approve, print, export, confirm production</h1>
+<h2>Approve</h2>
+<p>Select the plan to use and click <span class="ui">Approve plan</span>. Only complete plans for the current revision can be approved, and only one plan per project is approved at a time. <span class="ui">Withdraw approval</span> takes the approval back.</p>
+<h2>Print and export</h2>
+<p><span class="ui">Print preview</span> shows the job report as it will print. With an active license (Chapter 15), you can also:</p>
+<ul>
+  <li><span class="ui">PDF</span>: a ready-to-print report with summary, tables and every cutting diagram.</li>
+  <li><span class="ui">Excel</span>: a workbook with sheets for the summary, parts required vs produced, patterns, stock consumption, remnants and diagrams.</li>
+  <li><span class="ui">Word</span>: an editable report document.</li>
+  <li><span class="ui">Print</span>: send the report directly to a printer.</li>
+</ul>
+<p>Reports state the cutting method, kerf, trim, rotation rules and every other assumption used, and show your company name if it is set in Settings.</p>
+<figure><img src="img/09-print-preview.png" style="max-height:105mm"><figcaption>Figure 12-1. Print preview of the job report.</figcaption></figure>
+<h2>Confirm production</h2>
+<p>After the parts have been cut, click <span class="ui">Confirm production</span>. In the dialog you can record:</p>
+<ul>
+  <li><b>Damaged stock (optional):</b> pieces spoiled during cutting, deducted in addition to the plan.</li>
+  <li><b>Rejected parts (optional):</b> recorded for variance tracking.</li>
+  <li>A <b>note</b>, such as the shift or the operator.</li>
+</ul>
+<p>On confirmation, in one step, the stock used is deducted, the plan's reusable remnants are added to the remnant inventory, the project becomes <b>Completed</b>, and the event is written to the production log. This can only be done <b>once</b> per plan. SmartCut refuses it if the inventory no longer covers the plan, for example because the stock was used by another job in the meantime.</p>
+</section>
+
+<!-- ============================================================ 13 -->
+<section class="chapter">
+<h1><span class="num">13</span>Remnant inventory</h1>
+<p>The <span class="ui">Remnants</span> tab lists reusable off-cuts by material and status (<i>Available</i>, <i>Used</i>, <i>Scrapped</i>).</p>
+<ul>
+  <li>Remnants are added <b>automatically</b> when you confirm production of an approved plan.</li>
+  <li>Click <span class="ui">Add remnant</span> to record off-cuts you already have from earlier work.</li>
+  <li>When <i>Use remnants first</i> is on, available remnants are offered to the optimizer before new stock. They appear in plans as <i>Remnant 1200×800</i> and similar.</li>
+  <li>Click <span class="ui">Scrap</span> when a remnant is damaged or thrown away, or delete a wrong entry with the bin icon. Use the status filter to see used and scrapped remnants.</li>
+</ul>
+<div class="box tip"><b>Tip</b>Keep the remnant list accurate: label off-cuts in the shop with their size and put them on a dedicated rack. The more reliable the list, the more stock SmartCut saves you.</div>
+</section>
+
+<!-- ============================================================ 14 -->
+<section class="chapter">
+<h1><span class="num">14</span>Settings</h1>
+<figure><img src="img/11-settings.png" style="max-height:110mm"><figcaption>Figure 14-1. Settings: general options, default cutting parameters, units, license activation, data management and the production log.</figcaption></figure>
+<table class="wrap">
+  <tr><th style="width:30%">Section</th><th>Content</th></tr>
+  <tr><td>General</td><td>Language, theme, <b>Company name on reports</b>, and <b>Show part labels in layout</b>.</td></tr>
+  <tr><td>Default cutting parameters</td><td>The cutting options given to new projects: method, kerf, trim, minimum remnant, rotation, time limit and so on. Existing projects keep their own options.</td></tr>
+  <tr><td>Units</td><td>Length unit (mm, cm, m, inch), area unit (m², mm², ft²) and display precision. Values are always stored in millimetres to 0.1 mm, so changing the unit never changes your data. Reports always use mm.</td></tr>
+  <tr><td>License activation</td><td>The Machine ID, QR scanning and the license status. See Chapter 15.</td></tr>
+  <tr><td>Data management</td><td><span class="ui">Backup data</span> saves a complete copy: projects, materials, stock, remnants, plans and the production log. <span class="ui">Restore data</span> replaces the current data with a backup, after saving a safety copy of the current data. The data file location is shown here.</td></tr>
+  <tr><td>About</td><td>Version information.</td></tr>
+  <tr><td>Production log</td><td>Every approval, production confirmation and inventory change, with time and quantity.</td></tr>
+</table>
+<div class="box warn"><b>Back up regularly</b>SmartCut stores everything locally. Make a backup at least weekly, and before every update, and keep it on another drive or a network share.</div>
+</section>
+
+<!-- ============================================================ 15 -->
+<section class="chapter">
+<h1><span class="num">15</span>License activation</h1>
+<p>Without a license, SmartCut works fully except for <b>export and printing</b>. Activation works offline:</p>
+<ol class="steps">
+  <li>Open <span class="ui">Settings › License activation</span> and copy the <b>Machine ID</b> (format <code>XXXX-XXXX-XXXX-XXXX</code>) with the copy button.</li>
+  <li>Send the Machine ID to your SmartCut supplier. The supplier creates a license QR code for this device.</li>
+  <li>Activate it in one of three ways:
+    <ul>
+      <li><span class="ui">Scan license QR code</span>: hold the QR code in front of the camera.</li>
+      <li><span class="ui">QR image file…</span>: choose a picture of the QR code (PNG or JPG).</li>
+      <li>Paste the license code, which starts with <code>SC1.</code>, into the text field and click <span class="ui">Activate</span>.</li>
+    </ul>
+  </li>
+  <li>The <b>License status</b> then shows <i>Valid</i>, the license type (Standard, Professional or Enterprise), who it is licensed to, and the expiry date (or <i>lifetime</i>).</li>
+</ol>
+<p>A license is bound to one device. It is checked with a digital signature, so it cannot be changed or moved to another computer. When it expires, export and printing are disabled again until a new license is activated. All data is kept. <span class="ui">Remove license</span> deactivates it on this device.</p>
+</section>
+
+<!-- ============================================================ 16 -->
+<section class="chapter">
+<h1><span class="num">16</span>Moving projects between devices</h1>
+<p>You can plan a job on the PC and take it to the shop floor on a tablet, or the other way round.</p>
+<ol class="steps">
+  <li>On the source device, click the <b>Export</b> icon on the project's row (Projects tab) and save the <code>.smartcut.json</code> file.</li>
+  <li>Transfer the file by USB stick, e-mail or network share.</li>
+  <li>On the target device, click <span class="ui">Import</span> on the Projects tab and choose the file.</li>
+</ol>
+<ul>
+  <li>The file contains the project, its parts (with shapes), its cutting options, its materials and its plans.</li>
+  <li>Materials are matched by ID, then by name and type. Missing materials are created.</li>
+  <li>The file's stock is only added to your inventory if you tick <i>Add the file's stock to my inventory</i>. Each device manages its own stock.</li>
+  <li>If the project code already exists, the imported project gets the suffix <i>-IMPORTED-1</i>.</li>
+  <li>Approvals are <b>not</b> transferred. Approve the plan again on the device that will be used for production.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 17 -->
+<section class="chapter">
+<h1><span class="num">17</span>SmartCut for Android</h1>
+<p>The Android app uses the same optimization engine and the same database layout as the Windows app, so the same input gives the same plans. The tabs are the same: Projects, Optimize, Materials, Parts, Results, Remnants and Settings.</p>
+<table class="wrap">
+  <tr><th style="width:30%">Topic</th><th>On Android</th></tr>
+  <tr><td>Navigation</td><td>The pill-shaped tabs below the SmartCut header switch between screens. The project chip shows the current project.</td></tr>
+  <tr><td>Results</td><td>Option cards A/B/C, a utilization panel, a layout preview and the summary. Tap a layout to open the full-screen viewer, where you can pinch to zoom.</td></tr>
+  <tr><td>Editing layouts</td><td>In the viewer, tap a part to select it, then use the buttons: rotate (in 90° steps), arrow moves in set steps, <i>Move to…</i>, and <i>Save as new alternative</i>. For shaped sheet parts, <i>Turn 180°</i> turns the part; for mitred bars, <i>Turn over</i> flips it. Parts cut from one shared blank move together. A tap selects the part whose bounding box you touch. Dragging is not used.</td></tr>
+  <tr><td>Shapes</td><td>Shapes and mitred ends are entered in the part dialog. Custom outlines are entered as points; DXF import is only available on Windows. Use project transfer (Chapter 16) to bring DXF-based parts to a tablet. When you paste a parts list, shape columns are optional, and shape parameters are always read in millimetres, whatever display unit is set.</td></tr>
+  <tr><td>Export and print</td><td>With a license, reports can be saved or shared as Excel and Word files, or printed (and saved as PDF) through Android's print service.</td></tr>
+  <tr><td>Language</td><td>English.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ 18 -->
+<section class="chapter">
+<h1><span class="num">18</span>Troubleshooting and FAQ</h1>
+<table class="wrap">
+  <tr><th style="width:38%">Message or question</th><th>What to do</th></tr>
+  <tr><td>"Part … is larger than every available … stock after edge trim"</td><td>Check the part size, the stock sizes and the edge trim. Two times the trim is removed from each dimension.</td></tr>
+  <tr><td>"Part … fits only when rotated 90°, but rotation is not allowed for it"</td><td>Allow rotation for the part, turn off <i>Follow grain</i>, or add larger stock.</td></tr>
+  <tr><td>"No stock is registered for material …" / "all stock … has quantity 0"</td><td>Add stock for the material on the Materials tab, or correct the quantity.</td></tr>
+  <tr><td>"Part … has mitre ends: set the profile height of material …"</td><td>Edit the bar material and enter its profile height.</td></tr>
+  <tr><td>"The custom outline crosses itself or has no area"</td><td>Check the order of the points: go around the outline once, either way, without crossing.</td></tr>
+  <tr><td>"The outline measures … but the part is …"</td><td>The points do not match the part size. Click <span class="ui">Set size from points</span>, or correct the size.</td></tr>
+  <tr><td>"No closed outline found in the DXF file"</td><td>In CAD, join the contour into one closed polyline (for example with JOIN or PEDIT) and export again.</td></tr>
+  <tr><td>Only one or two alternatives are shown</td><td>The job allows only that many genuinely different plans. This is normal for small or very regular jobs.</td></tr>
+  <tr><td>"… candidate plan(s) failed independent validation and were discarded"</td><td>For information only. The checker rejected some intermediate plans, and every plan shown has passed.</td></tr>
+  <tr><td>Export and print buttons are grey</td><td>Activate a license (Chapter 15).</td></tr>
+  <tr><td>"Approve again…" after changing parts</td><td>Changing the input of an approved project withdraws the approval. Optimize again and approve the new plan.</td></tr>
+  <tr><td>Approval or confirmation refused because of inventory</td><td>The stock was used by another job in the meantime. Update the stock or optimize again.</td></tr>
+  <tr><td>Why is utilization lower for shaped parts with a saw?</td><td>A saw must cut each shaped part from its rectangular blank, and the corners of the blank are waste. Use CNC if your shop has one, or combine parts so that triangles and trapezoids can be paired.</td></tr>
+  <tr><td>Can the result be proven optimal?</td><td>For a single stock size with rectangles or square-ended bars, SmartCut reports "minimum number of stock pieces is proven" whenever its lower bound is reached. For shaped parts, plans are very good but not proven optimal.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================ APPENDIX A -->
+<section class="chapter">
+<h1>Appendix A — Import file columns</h1>
+<p>The first row must contain headers. Their order does not matter, and they are not case-sensitive. If no headers are recognised, the columns are read as <i>ID, name, length, width, quantity</i>.</p>
+<table class="wrap">
+  <tr><th style="width:22%">Column</th><th style="width:36%">Accepted headers</th><th>Content</th></tr>
+  <tr><td>ID</td><td>code, id, part id, part, part no, no</td><td>Unique part code. If it is empty, P1, P2… are used.</td></tr>
+  <tr><td>Name</td><td>name, part name, description, desc</td><td>Part name.</td></tr>
+  <tr><td>Material</td><td>material, material name</td><td>Material name, exactly as in SmartCut. If it is unknown, the dialog's default material is used.</td></tr>
+  <tr><td>Length</td><td>length, l, length (mm), len</td><td>mm.</td></tr>
+  <tr><td>Width</td><td>width, w, width (mm), wid</td><td>mm (sheets only).</td></tr>
+  <tr><td>Quantity</td><td>quantity, qty, count, pcs</td><td>Whole number ≥ 1.</td></tr>
+  <tr><td>Rotation</td><td>rotation, rotate, can rotate</td><td><i>no, fixed, false, 0, n</i> = fixed. Anything else = allowed.</td></tr>
+  <tr><td>Shape</td><td>shape, form, outline, ends, end cuts</td><td>Shape type (Appendix B). Empty = rectangle.</td></tr>
+  <tr><td>Shape parameters</td><td>shape params, shape parameters, shape_params, params, parameters</td><td><code>key=value</code> pairs (Appendix B).</td></tr>
+</table>
+<p>Example (CSV):</p>
+<pre>ID,Name,Material,Length,Width,Quantity,Shape,Shape params
+A,Window,Glass 6mm,1500,1200,10,,
+T,Gusset,Plywood 18mm,600,400,8,right triangle,
+R,Roof side,Plywood 18mm,900,350,4,trapezoid,top=500; offset=200
+H,Seat,Plywood 18mm,400,346.4,2,hexagon,
+F,Frame side,Tube 40x40,1200,,6,mitre,45/45</pre>
+<p>Excel formulas are never calculated during import: only the stored values are read.</p>
+</section>
+
+<!-- ============================================================ APPENDIX B -->
+<section class="chapter">
+<h1>Appendix B — Shape parameter reference</h1>
+<p>All sizes are in mm. Coordinates start at the top-left corner of the bounding box, with <i>x</i> running along the length and <i>y</i> running <b>down</b> the width.</p>
+<table class="wrap">
+  <tr><th style="width:17%">Shape</th><th style="width:30%">Import type names</th><th style="width:28%">Parameters</th><th>Rules</th></tr>
+  <tr><td>Rectangle</td><td>rect, rectangle, square, box</td><td>—</td><td></td></tr>
+  <tr><td>Triangle</td><td>triangle, right triangle, isosceles</td><td><code>apex</code> 0…1 (or <code>apex_x</code> in mm)</td><td>0 = right angle left, 0.5 = isosceles, 1 = right angle right</td></tr>
+  <tr><td>Trapezoid</td><td>trapezoid, trapezium</td><td><code>top</code>, <code>offset</code></td><td>offset + top ≤ length. Without an offset, the top is centred.</td></tr>
+  <tr><td>Parallelogram</td><td>parallelogram</td><td><code>offset</code></td><td>0 ≤ offset &lt; length</td></tr>
+  <tr><td>Circle</td><td>circle, disc, disk, round</td><td>—</td><td>length = width = diameter</td></tr>
+  <tr><td>Ellipse</td><td>ellipse, oval</td><td>—</td><td></td></tr>
+  <tr><td>Polygon</td><td>polygon, pentagon, hexagon, octagon</td><td><code>sides</code></td><td>3 to 64</td></tr>
+  <tr><td>Arch</td><td>arch, arched</td><td><code>rise</code></td><td>0 &lt; rise ≤ length/2 and ≤ width</td></tr>
+  <tr><td>L-shape</td><td>l-shape, lshape, l</td><td><code>cut_length</code>, <code>cut_width</code></td><td>The notch must be smaller than the part.</td></tr>
+  <tr><td>Custom</td><td>custom, outline</td><td>x,y pairs: <code>0,0 500,0 250,400</code></td><td>At least 3 points, no self-crossing, and the points must span the part size.</td></tr>
+  <tr><td>Mitre (bars)</td><td>mitre, miter</td><td><code>left</code>, <code>right</code> or <code>45/45</code></td><td>15°–165°; 90 = square. Needs the profile height.</td></tr>
+</table>
+<h2>Shape overview</h2>
+<svg class="shape-svg" viewBox="0 0 720 120" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="11">
+  <g fill="#bfdbfe" stroke="#0b1f4d" stroke-width="1.5">
+    <polygon points="10,90 90,90 10,20"/>
+    <polygon points="110,90 190,90 150,20"/>
+    <polygon points="210,90 300,90 275,20 235,20"/>
+    <polygon points="320,90 390,90 410,20 340,20"/>
+    <circle cx="460" cy="55" r="35"/>
+    <polygon points="530,90 600,90 600,45 565,20 530,45" />
+    <path d="M620,90 L700,90 L700,50 A40,30 0 0 0 620,50 Z"/>
+  </g>
+  <g fill="#0f172a" text-anchor="middle">
+    <text x="50" y="110">right triangle</text><text x="150" y="110">isosceles</text><text x="255" y="110">trapezoid</text>
+    <text x="365" y="110">parallelogram</text><text x="460" y="110">circle</text><text x="565" y="110">polygon</text><text x="660" y="110">arch</text>
+  </g>
+</svg>
+</section>
+
+<!-- ============================================================ APPENDIX C -->
+<section class="chapter">
+<h1>Appendix C — Metrics and how they are calculated</h1>
+<table class="wrap">
+  <tr><th style="width:28%">Metric</th><th>Definition</th></tr>
+  <tr><td>Consumed</td><td>The total length (bars) or area (sheets) of all stock pieces used, counted in full.</td></tr>
+  <tr><td>Finished</td><td>The total true length or area of all parts produced. For shaped parts, this is the real outline area. For mitred bars, it is the average of the two edge lengths.</td></tr>
+  <tr><td>Reusable remnant</td><td>Off-cuts at least the minimum remnant size. They are not counted as waste.</td></tr>
+  <tr><td>Scrap</td><td>Off-cuts below the remnant size. In patterns with shaped parts, everything that is not a part, a reusable remnant or edge trim, kerf included.</td></tr>
+  <tr><td>Process loss</td><td>Kerf (or scoring allowance) and edge trim.</td></tr>
+  <tr><td>Identity</td><td>Consumed = finished + reusable remnant + scrap + process loss. Every plan is checked against this.</td></tr>
+  <tr><td>Utilization</td><td>Finished ÷ consumed × 100 %.</td></tr>
+  <tr><td>Waste %</td><td>(Scrap + process loss) ÷ consumed × 100 %.</td></tr>
+  <tr><td>Cuts</td><td>The number of cuts. On bars, one cut after each part unless the part ends exactly at the end of the bar; neighbouring parallel mitres share one cut. On guillotine sheet layouts, the exact cut sequence. On free-form layouts, an estimate (≈). For saw cutting of shapes, the shaping cuts are added. For CNC, one contour per part plus four trim cuts when edge trim is set.</td></tr>
+  <tr><td>Operations</td><td>Cuts + setup weight × number of different patterns.</td></tr>
+  <tr><td>Material cost</td><td>Stock pieces used × unit price. It is not calculated if any price is unknown or the currencies differ.</td></tr>
+  <tr><td>Total cost</td><td>Material cost + cuts × cost per cut (if set).</td></tr>
+  <tr><td>Stock lower bound</td><td>For a single stock size: the smallest number of pieces any plan could use. When it is reached, the plan is reported as proven minimal.</td></tr>
+</table>
+<p style="margin-top:14pt;color:#475569;font-size:9pt">For the cutting gap: on bars, a cut at angle θ removes kerf ÷ sin θ along the bar. On sheets, parts keep at least one kerf between their outlines, measured as the shortest distance.</p>
+</section>
+
+</body>
+</html>

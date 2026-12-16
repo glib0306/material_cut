@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Desktop body background: navy gradient with a lighter glow top right. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><gradient android:angle="290" android:startColor="#0B2A5B" android:endColor="#071D42" /></shape></item>
+    <item><shape><gradient android:type="radial" android:centerX="0.85" android:centerY="0" android:gradientRadius="420dp"
+        android:startColor="#991D56B3" android:endColor="#001D56B3" /></shape></item>
+</layer-list>

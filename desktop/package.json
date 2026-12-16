@@ -1,0 +1,32 @@
+{
+  "name": "smartcut-desktop",
+  "productName": "SmartCut",
+  "version": "1.0.0",
+  "description": "SmartCut - offline material cutting optimizer (Windows desktop)",
+  "main": "dist/main.js",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/build-tests.js && node dist-test/test/run.js",
+    "start": "npm run build && electron .",
+    "package": "npm run build && node scripts/package.js"
+  },
+  "dependencies": {
+    "docx": "8.2.4",
+    "exceljs": "4.3.0",
+    "sql.js": "1.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.2.14",
+    "@types/react-dom": "18.2.6",
+    "@types/sql.js": "1.4.4",
+    "electron": "22.3.27",
+    "electron-packager": "15.5.2",
+    "esbuild": "0.19.12",
+    "jsqr": "1.4.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "typescript": "4.9.5"
+  }
+}

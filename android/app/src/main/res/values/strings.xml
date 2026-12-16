@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmartCut</string>
+    <string name="app_title">SmartCut – Material Cutting Optimizer (Offline)</string>
+    <string name="tab_optimize">Optimize</string>
+    <string name="tab_materials">Materials</string>
+    <string name="tab_parts">Parts</string>
+    <string name="tab_results">Results</string>
+    <string name="tab_settings">Settings</string>
+</resources>
